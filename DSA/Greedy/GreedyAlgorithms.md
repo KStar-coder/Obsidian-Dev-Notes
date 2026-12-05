@@ -949,4 +949,310 @@ int main()
 ```
 
 
-### 10) 
+### 10) #Paypal OA
+
+One of the shops in HackerMall is offering discount coupons based on a puzzling problem. There are \(n\) tags where each tag has a value denoted by \(val[i]\).
+
+A customer needs to choose the tags in such a way that the sum of values is even.
+
+The goal is to find the maximum possible even sum of values of tags that can be chosen.
+
+**Note:**
+
+- It is guaranteed that there is at least one tag with an even value.
+    
+- The tags can have positive or negative values.
+    
+- It can be possible to choose no tags at all.
+
+
+Solution description: 
+- here, we choose all the even numbers and add them 
+- We keep a track of all the odd number's count and it's sum as well.
+- After iterating the loop, if we have more than one odd number in the array, then if the oddNumberCount is even, we add it to the even sum else we subtract the smallest odd number and from the oddSum and then add oddSum to evenSum.
+
+> If it was multiplication instead of addition, we could not have solved it geedily and would have to use Dynamic Programming
+
+```CPP
+#include <bits/stdc++.h>
+using namespace std;
+
+int solve(const vector<int>&arr)
+{
+    int n = arr.size();
+    
+    int evenSum = 0;
+    int oddSum  = 0;
+    int oddCount = 0;
+    int minOdd = INT_MAX;
+    
+    for(int i = 0; i<n; i++)
+    {
+        if(arr[i]>0)
+        {
+            if(arr[i]%2 == 0)
+            {
+                evenSum += arr[i];
+            }
+            else 
+            {
+                oddCount++;
+                minOdd = min (minOdd, arr[i]);
+                oddSum += arr[i];
+            }
+        }
+    }
+    
+    if(oddCount%2 == 0)
+    {
+        evenSum += oddSum;
+    }
+    else
+    {
+        if(oddCount > 1)
+        {
+            oddSum -= minOdd;
+            evenSum += oddSum;
+        }
+    }
+    
+    return evenSum;
+}
+
+int main()
+{
+   vector<int>arr = {2,3,6,-5,10,1,1};
+   cout<<solve(arr)<<endl;
+
+    return 0;
+}
+```
+
+
+### 11) #Amazon  Leetcode medium
+
+link: https://leetcode.com/problems/gas-station/
+Analze the solution it is self explanatory  code
+
+
+### 12) #Amazon OA 
+
+Given two arrays “A” and “R” - pick a subset of elements from both the arrays such that min(A[i])*Sum(R[i]) is maximized.
+
+Sum(R[i]) means the sub of the subset of R elements if more than 1 pair is chosen
+
+Eg if a1 and a3 are chosen then subsequently r1 and r3 are chosen
+
+ans => min(a1, a3) * (r1+r3) . . . .
+
+
+**Solution Description: 
+Here, we create a vector of pair<int,int> to keep the a[i] elements and the b[i] elements together because we need to calculate them together. 
+After that, we  sort the vector \<pair> elements in ascending order so that while calculating for each index, we get the minimum a[i] directly. 
+Suffix Positive R[i] -> sum of positive R elements from i to n-1
+Suffix Negative R[i] -> sum of negative R elements from i to n-1.
+These will help us instantly calculate the best R sum contributing to the current a[i]
+
+Code: 
+```cpp
+#include <bits/stdc++.h>
+
+using namespace std;
+
+int solve(vector<int> &a, vector<int> &r)
+{
+    int n = a.size();
+
+    vector<pair<int, int>> p;
+
+    for (int i = 0; i < n; i++)
+    {
+        p.push_back({a[i], r[i]});
+    }
+
+    sort(p.begin(), p.end());
+
+    vector<int> suffPositiveR(n, 0);
+    vector<int> suffNegativeR(n, 0);
+
+    suffPositiveR[n - 1] = r[n - 1] < 0 ? 0 : r[n - 1];
+    suffNegativeR[n - 1] = r[n - 1] > 0 ? 0 : r[n - 1];
+
+    for (int i = n - 2; i >= 0; i--)
+    {
+        if (r[i] >= 0)
+        {
+            suffPositiveR[i] = suffPositiveR[i + 1] + r[i];
+            suffNegativeR[i] = suffNegativeR[i + 1];
+        }
+        else
+        {
+            suffNegativeR[i] = suffNegativeR[i + 1] + r[i];
+            suffPositiveR[i] = suffPositiveR[i + 1];
+        }
+    }
+    int ans = INT_MIN;
+    for (int i = 0; i < n; i++)
+    {
+        if (a[i] < 0)
+        {
+            ans = max(ans, a[i] * suffNegativeR[i]);
+        }
+        else
+        {
+            ans = max(ans, a[i] * suffPositiveR[i]);
+        }
+    }
+    return ans;
+}
+
+int main()
+{
+
+    vector<int> a = {1, 2, 4, 3, 5};
+    vector<int> r = {5, -1, 10, -5, 15};
+
+    cout << solve(a, r) << endl;
+
+    return 0;
+}
+```
+
+
+### 13) #Amazon OA
+
+Amazon Shopping has `n` items in inventory. Each item has a rating that may be negative. The team wants to work on an algorithm that will suggest combinations of these items that customers might buy, or, _combos_ for short.
+
+A combo is defined as a subset of the given `n` items. The total popularity of a combo is the sum of the popularities of the individual items in the combo.
+
+Design an algorithm that can find the `k` combos with the highest popularities.
+
+Two combos are considered different if they have a different subset of items.
+
+Return an array of `k` integers where the `i`th denotes the popularity of the `i`th best combo. Combos should be returned arranged best to worst.
+
+**Note:** You can have an empty subset as a combo as well. The popularity for such a subset is `0`.
+
+## **Example**
+
+**Input:**
+
+```
+n = 3
+popularity = [3, 5, -2]
+k = 3
+```
+
+**Output:**
+
+```
+[8, 6, 5]
+```
+
+**Explanation:**
+
+All possible popularities of combos are:
+
+`0, 3, 5, -2, 8, 3, 1, 6`
+
+The best three combos have popularities `8, 6, and 5`.
+
+The answer is `[8, 6, 5]`.
+
+*Solution Description: 
+
+Understanding :-> We are giving you an array B -> Find k subsets from this array such that their sum is maximum! 
+
+
+Observation 1 :-> The subset with maximum sum is the sum of all positive elements of the array ; this way we easily find the 1st  ranker
+
+Observation 2 :-> But we need the top K rankers -> How to find the second ranker -> Either add the smallest negative number(non-positive-> <=0) to your subset OR remove the smallest positive number from your subset ; subset ->1st ranker 
+
+Observation 3 :-> Let's separate the positive and negative elements. Left bucket -> negative elements ; right bucket -> positive elements ; 1st ranker = max_sum = sum of all positive elements; all you can do is select a guy from right bucket and remove or select a guy from left bucket and add it 
+
+Observation 4: ->  No matter from where you pick up ; sum will only decrease-> so take the absolute value of all the numbers given to you and whoever is the smallest in them:-> 2nd ranker =  you do 1st ranker - smallest number with absolute value; 
+
+Question is now :-> Given an array of all >=0 numbers ; find the k smallest subsets. 
+
+We will subtract these k smallest subsets one by one with our largest possible sum from the given array i.e sum of all positive numbers. 
+
+> K smallest Subsets can be found by using min priority queue.-> g<int,int> <sum of subset,last index of subset>
+
+We will also sort the given array first, to get the k smallest subsets 
+
+
+Code: 
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+vector<int> solve(const vector<int> &arr, int k)
+{
+    int n = arr.size();
+
+    // taking the abs value of the arr elements for our algo to work
+    vector<int> arrAbsolute;
+    for (int i = 0; i < n; i++)
+    {
+        arrAbsolute.push_back(abs(arr[i]));
+    }
+
+    sort(arrAbsolute.begin(), arrAbsolute.end());
+
+    // finding the k smallest subsets
+    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> minheap;
+
+    minheap.push({arrAbsolute[0], 0});
+    vector<int> smallestSubsetsK;
+    for (int i = 1; i <= k; i++)
+    {
+        int sum = minheap.top().first;
+        int index = minheap.top().second;
+        smallestSubsetsK.push_back(sum);
+        minheap.pop();
+
+        minheap.push({sum + arrAbsolute[index + 1], index + 1});                      // adding to the current sum
+        minheap.push({sum - arrAbsolute[index] + arrAbsolute[index + 1], index + 1}); // removing the prev element
+    }
+    // now minHeap contains the k smallest subsets
+
+    // first element will be the sum of all the positive elements
+    int maxi = 0;
+    for (int i = 0; i < n; i++)
+    {
+        maxi = max(maxi, maxi + arr[i]);
+    }
+
+    vector<int> ans;
+    ans.push_back(maxi); // first element pushed. k-1 element remains
+
+    for (int i = 0; i < k - 1; i++)
+    {
+        maxi -= smallestSubsetsK[i];
+        ans.push_back(maxi);
+    }
+
+    return ans;
+}
+
+int main()
+{
+    vector<int> arr = {-10, -1, 1, 3, 5, 7};
+    int k = 5;
+    vector<int> ans = solve(arr, k);
+
+    for (auto it : ans)
+    {
+        cout << it << " ";
+    }
+    cout << endl;
+
+    return 0;
+}
+```
+
+
+
+### 14) 
+

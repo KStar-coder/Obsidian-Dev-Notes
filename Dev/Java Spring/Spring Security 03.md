@@ -1,4 +1,3 @@
-
 # Spring Security: Authenticating Users from a Database
 
 *Study notes from a video transcript. Auto-caption errors were cleaned up (e.g. "Dow" → DAO, "Harding" → hardcoding). Corrections to the speaker are marked **⚠ Fact-check**, with a consolidated list in Section 9.*

@@ -8,17 +8,17 @@
         "type": "tabs",
         "children": [
           {
-            "id": "66c650113876ea68",
+            "id": "8e54c32be1debba7",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Dev/Java Spring/Spring Security 03.md",
+                "file": "DSA/Greedy/GreedyAlgorithms.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Spring Security 03"
+              "title": "GreedyAlgorithms"
             }
           }
         ]
@@ -33,7 +33,6 @@
       {
         "id": "2d48feb7a65126a8",
         "type": "tabs",
-        "dimension": 74.00881057268722,
         "children": [
           {
             "id": "d8c1a62c75a47e96",
@@ -56,7 +55,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "tag:#TowerResearch",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -80,12 +79,12 @@
               "title": "Bookmarks"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       },
       {
-        "id": "76f62bdcab9f979b",
+        "id": "d4afde1d108f59b4",
         "type": "tabs",
-        "dimension": 25.991189427312776,
         "children": [
           {
             "id": "e060245c45cd022d",
@@ -101,7 +100,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 257.125
   },
   "right": {
     "id": "91a87b88ec5d4f04",
@@ -118,7 +117,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Dev/Java Spring/Spring Security 03.md",
+                "file": "DSA/Greedy/GreedyAlgorithms.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -180,7 +179,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Dev/Java Spring/Spring Security 03.md",
+                "file": "DSA/Greedy/GreedyAlgorithms.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -226,11 +225,15 @@
       "vscode-editor:Create Code File": false
     }
   },
-  "active": "66c650113876ea68",
+  "active": "2299c62a98452153",
   "lastOpenFiles": [
+    "DSA/Greedy/GreedyAlgorithms.md",
+    "Dev/Java Spring/Spring Security 03.md",
+    "DSA/DP/Dynamic Programming Notes.md",
+    "file:/Users/kaustav/Developer/JavaSpringBoot/UserActivityCLI/README.md",
+    "README.md",
     "Dev/Java Spring/Spring Security 01.md",
     "Dev/Java Spring/Spring Security 02.md",
-    "Dev/Java Spring/Spring Security 03.md",
     "file:/Users/kaustav/Downloads/Spring Security Authenticating Users.md",
     "Dev/Java Spring/Spring Security Login fiters and sessions.md",
     "Spring Security - Multiple Users.md",
@@ -238,14 +241,11 @@
     "Dev/untitled folder",
     "LCS.md",
     "Dev",
-    "DSA/DP/Dynamic Programming Notes.md",
-    "DSA/Greedy/GreedyAlgorithms.md",
     "DSA/Binary Search/BinarySearch.md",
     "DSA/Hashing/Hashing.md",
     "DSA/Trees/Trees.md",
     "DSA/TwoPointers/TwoPointers.md",
     "DSA/Trees",
-    "README.md",
     "DSA/TwoPointers",
     "DSA/untitled folder",
     "DSA/Graph/Graph.md",

@@ -3128,6 +3128,241 @@ int main()
 
 
 
-### 49) 
+### 49) DP on #Game-theory
+
+> In game theory DP, We start calculating from the end and then our final ans is stored in the 0th index.
+
+Question link : https://leetcode.com/problems/game-of-divisible-sums/
+
+Solution description: 
+
+|DP|Meaning|
+|---|---|
+|`dp1a[i]`|Alice's score when Alice has the turn|
+|`dp1b[i]`|Bob's score when Alice has the turn|
+|`dp2a[i]`|Alice's score when Bob has the turn|
+|`dp2b[i]`|Bob's score when Bob has the turn|
+Code: 
+```CPP
+#define ll long long
+class Solution {
+public:
+    long long maxDifference(vector<int>& nums) {
+        ll n = nums.size();
+
+        // we will start from the end because it's game theory
+
+        // dp1 -> Alice starts; a->alice's turn, b->bob's turn
+        vector<ll>dp1a(n+1, 0);
+        vector<ll>dp1b(n+1, 0);
+
+        // dp2 -> Bob starts 
+        vector<ll>dp2a(n+1, 0);
+        vector<ll>dp2b(n+1, 0);
+
+        dp1a[n-1] = nums[n-1];
+        dp1b[n-1] = 0;
+
+        dp2a[n-1] = 0;
+        dp2b[n-1] = nums[n-1];
+
+        ll sum = nums[n-1];
+        for(ll i = n-2; i>=0; i--)
+        {
+            // calculate for Alice  ...
+            ll ans1 = 0;
+            ll ans2 = 0;
+            ll op1 = nums[i]; // select one number
+            ll op2 = nums[i] + nums[i+1]; // select two numbers
+
+            sum += nums[i]; // will help us calculate the alternate player's sum
+
+            if(op1%3 != 0)
+            {
+                ans1 = op1 + dp1a[i+1];
+            }
+            else 
+            {
+                ans1 = op1 + dp2a[i+1];
+            }
+
+            if(op2%3 != 0)
+            {
+                ans2 = op2 + dp1a[i+2];
+            }
+            else 
+            {
+                ans2 = op2 + dp2a[i+2];
+            }
+
+            if(ans1 > ans2)
+            {
+                dp1a[i] = ans1;
+                dp1b[i] = sum-ans1;
+            }
+            else 
+            {
+                dp1a[i] = ans2;
+                dp1b[i] = sum-ans2;
+            }
+
+            
+            // calculating for bob  ...
+            ans1 = 0;
+            ans2 = 0;
+            op1 = nums[i];
+            op2 = nums[i] + nums[i+1];
+
+            if(op1 % 3 != 0)
+            {
+                ans1 = op1 + dp2b[i+1];
+            }
+            else 
+            {
+                ans1 = op1 + dp1b[i+1];
+            }
+
+            if(op2 % 3 != 0)
+            {
+                ans2 = op2 + dp2b[i+2];
+            }
+            else 
+            {
+                ans2 = op2 + dp1b[i+2];
+            }
 
 
+            if(ans1 > ans2)
+            {
+                dp2b[i] = ans1;
+                dp2a[i] = sum-ans1;
+            }
+            else 
+            {
+                dp2b[i] = ans2;
+                dp2a[i] = sum-ans2;
+            }
+            
+        }
+        return (dp1a[0]-dp1b[0]); // because Alice goes first
+
+    }
+};
+```
+
+### 50) #Meesho OA 
+
+If you consider an array “B” of size “M” ; the maximum possible beauty of array “B” is defined as :-
+Count of indices such that B[i] = i
+You are given an array “A” of size “N” - you can do some special operations on this array as many times as you want. After the special operations are done - the final beauty of the final array achieved should be maximum.
+Operations which you are allowed to do are :-
+
+If length of the current array>=2 :- Choose any index “i” and delete the element at index “i” - now the new array obtained is the same as the original array but element at index “i” has been deleted and the order of the rest of the elements is maintained.
+
+Select a subset whose beauty is maximum is what the actual question is saying
+
+
+*Solution Description: 
+
+ **Building the DP**
+
+Define:
+
+\[ dp[i][j] \]
+
+Meaning:
+
+The maximum beauty we can obtain by considering the first `i` elements of the original array and selecting exactly `j` elements.
+
+Why exactly `j`?
+
+Because if we select `j` elements, the next element we select will occupy index `j`.
+
+ **Our choices**
+
+Suppose we are processing `A[i]`.
+
+**Choice 1: Delete A[i]**
+
+We don't select it.
+
+Our selected count remains `j`.
+
+\[ dp[i+1][j] = dp[i][j] \]
+
+**Choice 2: Select A[i]**
+
+Our selected count increases from `j` to `j+1`.
+
+We gain beauty if:
+
+\[ A[i] = j \]
+
+Therefore:
+
+\[ dp[i+1][j+1] = \max(dp[i+1][j+1], dp[i][j] + (A[i]==j)) \]
+
+These two transitions cover every possibility!
+
+**I want you to remember one thing**
+
+The most important part of this problem isn't the code. It's the state.
+
+Whenever you encounter a problem involving deleting elements to create a subsequence, ask yourself:
+
+- What happens to the indices when I delete an element?
+    
+- Can I represent the current position in the final subsequence using the number of elements I've already selected?
+    
+- For each element, should I select it or skip it?
+    
+
+Here, the number of selected elements directly tells us the index at which the next selected element will be placed.
+
+That's how we discovered the DP state.
+
+
+Code: 
+
+```CPP
+#include <bits/stdc++.h>
+using namespace std;
+
+int solve(vector<int> &arr)
+{
+    int n = arr.size();
+
+    vector<vector<int>> dp(n + 1, vector<int>(n + 1, 0));
+
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j <= i; j++)
+        {
+            // case1: delete
+            dp[i + 1][j] = max(dp[i + 1][j], dp[i][j]);
+
+            // case 2: take
+            dp[i + 1][j + 1] = max(dp[i + 1][j + 1], dp[i][j] + (arr[i] == j ? 1 : 0));
+        }
+    }
+
+    int ans = 0;
+    for (int j = 0; j <= n; j++)
+    {
+        ans = max(ans, dp[n][j]);
+    }
+    return ans;
+}
+
+int main()
+{
+    vector<int> arr = {5, 4, 3, 2, 1, 0};
+    cout << solve(arr) << endl;
+    return 0;
+}
+```
+
+### 
+
+
+### 51
