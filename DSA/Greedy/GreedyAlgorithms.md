@@ -1309,4 +1309,92 @@ Question: Given an array of ranges. Find the range that is not included and calc
 
 code : 
 ```
+#include <bits/stdc++.h>
+using namespace std;
+
+int countSetBits(int n)
+{
+    int cnt = 0;
+
+    while (n > 0)
+    {
+        if (n & 1)
+            cnt++;
+
+        n = n >> 1;
+    }
+    return cnt;
+}
+
+int solve(int chunks, vector<vector<int>> arr)
+{
+    int n = arr.size();
+
+    vector<pair<int, int>> ranges;
+    for (int i = 0; i < n; i++)
+    {
+        ranges.push_back({arr[i][0], arr[i][1]});
+    }
+
+    sort(ranges.begin(), ranges.end());
+
+    int ans = 0;
+
+    for (int i = 0; i < ranges.size(); i++)
+    {
+        if (i == 0)
+        {
+            int start = 1;
+            int end = ranges[i].first - 1;
+
+            if (start <= end)
+            {
+                int range = end - start + 1;
+                ans += countSetBits(range);
+            }
+        }
+        else if (i == ranges.size() - 1)
+        {
+            int start = ranges[i - 1].second + 1;
+            int end = ranges[i].first - 1;
+
+            if (start <= end)
+            {
+                int range = end - start + 1;
+                ans += countSetBits(range);
+            }
+
+            start = ranges[i].second + 1;
+            end = chunks;
+
+            if (start <= end)
+            {
+                int range = end - start + 1;
+                ans += countSetBits(range);
+            }
+        }
+        else
+        {
+            int start = ranges[i - 1].second + 1;
+            int end = ranges[i].first - 1;
+
+            int range = end - start + 1;
+
+            ans += countSetBits(range);
+        }
+    }
+    return ans;
+}
+
+int main()
+{
+    int chunks = 10;
+    vector<vector<int>> uploadedChunks = {{1, 2}, {9, 10}};
+
+    cout << solve(chunks, uploadedChunks) << endl;
+
+    return 0;
+}
 ```
+
+### 15) 
