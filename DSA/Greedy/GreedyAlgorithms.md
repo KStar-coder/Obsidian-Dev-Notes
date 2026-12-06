@@ -1254,5 +1254,59 @@ int main()
 
 
 
-### 14) 
+### 14) #Zscaler OA 
 
+## **Problem Statement**
+
+A financial services company is uploading documents to a compliance system for analysis. They use a chunking mechanism as below.
+
+- Each document is divided into equal-sized packets.
+    
+- Documents are then divided and uploaded in "chunks" of packets. A chunk is defined as a contiguous collection of \(2^n\) packets, where \(n\) is any integer \(\geq 0\).
+    
+- After the document is divided into chunks, randomly selected chunks are uploaded until the entire document is completely uploaded.
+    
+
+There is one document that is partially uploaded, described in `uploadedChunks`. Determine the minimum number of chunks that are yet to be uploaded.
+
+### **Example**
+
+**Input:**
+
+```
+n = 2
+uploadedChunks = [[1, 2]]
+```
+
+**Explanation:**
+
+- The document has 5 packets and 1 chunk of \(2^1 = 2\) packets `[1, 2]` is already uploaded.
+    
+- The remaining 3 packets are uploaded in 2 chunks.
+    
+- The length of chunk 1 is \(2^1 = 2\) packets `[3, 4]`, and the length of chunk 2 is \(2^0 = 1\) packet `[5]`.
+    
+
+**Illustration:**
+
+```
++---+---+---+---+---+
+| 1 | 2 | 3 | 4 | 5 |
++---+---+---+---+---+
+|Uploaded||Chunk 1||Chunk 2|
+```
+
+**Output:**
+
+```
+2
+```
+
+
+Solution description: Here, we are given ranges, in the above example , out of 5 packets , 2 packets are already uploaded. 3 remains. 
+
+Question: Given an array of ranges. Find the range that is not included and calculate the cost. Cost:( number of elements in that range) * (Number of 1's in it's binary representation)
+
+code : 
+```
+```
