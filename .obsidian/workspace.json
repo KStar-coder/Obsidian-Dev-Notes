@@ -55,7 +55,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "tag:#TowerResearch",
+                "query": "",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -79,8 +79,7 @@
               "title": "Bookmarks"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       },
       {
         "id": "d4afde1d108f59b4",
@@ -100,7 +99,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 257.125
+    "width": 270.62109375
   },
   "right": {
     "id": "91a87b88ec5d4f04",
@@ -179,7 +178,6 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "DSA/Greedy/GreedyAlgorithms.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -210,7 +208,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 257.75390625
+    "width": 244.015625
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -225,13 +223,14 @@
       "vscode-editor:Create Code File": false
     }
   },
-  "active": "2299c62a98452153",
+  "active": "e060245c45cd022d",
   "lastOpenFiles": [
     "DSA/Greedy/GreedyAlgorithms.md",
+    "README.md",
+    "DSA/Hashing/Hashing.md",
     "Dev/Java Spring/Spring Security 03.md",
     "DSA/DP/Dynamic Programming Notes.md",
     "file:/Users/kaustav/Developer/JavaSpringBoot/UserActivityCLI/README.md",
-    "README.md",
     "Dev/Java Spring/Spring Security 01.md",
     "Dev/Java Spring/Spring Security 02.md",
     "file:/Users/kaustav/Downloads/Spring Security Authenticating Users.md",
@@ -242,7 +241,6 @@
     "LCS.md",
     "Dev",
     "DSA/Binary Search/BinarySearch.md",
-    "DSA/Hashing/Hashing.md",
     "DSA/Trees/Trees.md",
     "DSA/TwoPointers/TwoPointers.md",
     "DSA/Trees",

@@ -499,7 +499,7 @@ int solve(vector<int> &arr, int k)
    // arr[k-1] -> 0. elements lesser than arr[k-1] -> -1 and elements greater than arr[k-1] -> 1.
    // we are taking k-1 because k given in question is 1 based indexing
    /*
-       We do not care about the elements.We only care about whether they are strictly smaller or strictly greater than arr[k-1].
+       We do not care about the elements. We only care about whether they are strictly smaller or strictly greater than arr[k-1].
        now, we calculate how many subarrays have the current prefix sum. we store the prefix sum in a hashmap and iterate the temp array.
        This algorithm also count the even length subarrays whose sum is 0
 
@@ -808,7 +808,7 @@ int solve(vector<int> a, vector<int> b)
     sort(p.begin(), p.end(), greater<pair<int, int>>());
 
     // now, a is sorted in descending order
-    // we need to traverse p
+    // we need to traverse the pairs
 
     int ans = 0;
     int i = 0;
@@ -1039,7 +1039,7 @@ Analze the solution it is self explanatory  code
 
 Given two arrays “A” and “R” - pick a subset of elements from both the arrays such that min(A[i])*Sum(R[i]) is maximized.
 
-Sum(R[i]) means the sub of the subset of R elements if more than 1 pair is chosen
+Sum(R[i]) means the sum of the subset of R elements if more than 1 pair is chosen
 
 Eg if a1 and a3 are chosen then subsequently r1 and r3 are chosen
 
@@ -1308,7 +1308,7 @@ Solution description: Here, we are given ranges, in the above example , out of 5
 Question: Given an array of ranges. Find the range that is not included and calculate the cost. Cost:( number of elements in that range) * (Number of 1's in it's binary representation)
 
 code : 
-```
+``` CPP
 #include <bits/stdc++.h>
 using namespace std;
 
