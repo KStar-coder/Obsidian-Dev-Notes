@@ -1225,7 +1225,7 @@ vector<int> solve(const vector<int> &arr, int k)
     }
 
     vector<int> ans;
-    ans.push_back(maxi); // first element pushed. k-1 element remains
+    ans.push_back(maxi); // first element pushed. k-1 elements remain
 
     for (int i = 0; i < k - 1; i++)
     {
@@ -1262,12 +1262,12 @@ A financial services company is uploading documents to a compliance system for a
 
 - Each document is divided into equal-sized packets.
     
-- Documents are then divided and uploaded in "chunks" of packets. A chunk is defined as a contiguous collection of \(2^n\) packets, where \(n\) is any integer \(\geq 0\).
+- Documents are then divided and uploaded in "chunks" of packets. A chunk is defined as a contiguous collection of \(2^n\) packets, where \(n\) is any integer.
     
 - After the document is divided into chunks, randomly selected chunks are uploaded until the entire document is completely uploaded.
     
 
-There is one document that is partially uploaded, described in `uploadedChunks`. Determine the minimum number of chunks that are yet to be uploaded.
+There is one document that is partially uploaded, described in `uploadedChunks`.   1Determine the minimum number of chunks that are yet to be uploaded.
 
 ### **Example**
 

@@ -11,9 +11,7 @@ We learn DP using arrays and loops first instead of jumping to recursion
 > Longest Consecutive Sequence (LCS): [Leetcode](https://leetcode.com/problems/longest-consecutive-sequence/description/)
  
 
-### 1) Select maximum sum subset from the two arrays such that no two elements are…
-
-Select maximum sum subset from the two arrays such that no two elements are consecutive
+### 1) Select maximum sum subset from the two arrays such that no two elements are consecutive
 
 Note : for each step, suppose you select a[i], you cannot select a[i-1], as well as b[i-1]
 
@@ -218,7 +216,6 @@ int main()
 
 Solution description: // We create a 2d DP where dp[i][0]-\>even journey and dp[i][1] = odd journey
 
-```cpp
     vector<vector<int>> dp(n, vector<int>(2, 0));
 
 Then, we add dp[0] and dp[1] as base cases as we can jump 2 steps at once. After that we iterate through the rest of the array and use the following logic:
@@ -241,6 +238,8 @@ if (arr[i] % 2 == 0) // arr[i] is even
         }
 
 Solution :
+
+```cpp
 
 /*
 Given an array , find the number of odd sum journeys and even sum journeys.

@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "DSA/Greedy/GreedyAlgorithms.md",
+                "file": "DSA/DP/Dynamic Programming Notes.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "GreedyAlgorithms"
+              "title": "Dynamic Programming Notes"
             }
           }
         ]
@@ -225,11 +225,11 @@
   },
   "active": "e060245c45cd022d",
   "lastOpenFiles": [
+    "DSA/DP/Dynamic Programming Notes.md",
     "DSA/Greedy/GreedyAlgorithms.md",
     "README.md",
     "DSA/Hashing/Hashing.md",
     "Dev/Java Spring/Spring Security 03.md",
-    "DSA/DP/Dynamic Programming Notes.md",
     "file:/Users/kaustav/Developer/JavaSpringBoot/UserActivityCLI/README.md",
     "Dev/Java Spring/Spring Security 01.md",
     "Dev/Java Spring/Spring Security 02.md",
