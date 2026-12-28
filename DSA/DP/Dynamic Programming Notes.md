@@ -480,7 +480,7 @@ int main()
 }
 ```
 
-### 9) No of palindromic substrings
+### 9) No of palindromic substrings #Partition-DP
 
 [No of palindromic substrings](https://leetcode.com/problems/palindromic-substrings/description/)
 
@@ -515,7 +515,7 @@ int length = 3;
 
 -> [My Solution](https://leetcode.com/problems/palindromic-substrings/submissions/1166499919/)
 
-### 10) Longest
+### 10) Longest Palindromic Substring #Partition-DP 
 
 [Longest](https://www.geeksforgeeks.org/problems/longest-palindrome-in-a-string1956/1?itm_source=geeksforgeeks&itm_medium=article&itm_campaign=bottom_sticky_on_article) Palindromic Substring
 
@@ -608,7 +608,7 @@ int main()
 }
 ```
 
-### 11) Burst Balloons
+### 11) Burst Balloons #Partition-DP 
 
 [Burst Balloons](https://leetcode.com/problems/burst-balloons/description/)
 
@@ -616,11 +616,11 @@ int main()
 
 Here, we will use a 1 based indexing, Rest of the code is self explanatory
 
-### 12) #Microsoft OA
+### 12) #Microsoft OA 
 
-Dp[i][j] =  maximum number of moves we can make from the index i and j
+Dp\[i]\[j] =  maximum number of moves we can make from the index i and j
 
-In MS OA;  what will be the meaning of dp[i][j] =\> maximum number of moves which can be performed on the array from “i” to “j”
+In MS OA;  what will be the meaning of dp\[i]\[j] =\> maximum number of moves which can be performed on the array from “i” to “j”
 
 -> Whichever first move you make; whatever is the sum of that ; the same sum is to be achieved in all the future operations!
 
@@ -632,10 +632,10 @@ In MS OA;  what will be the meaning of dp[i][j] =\> maximum number of moves whic
 
 ->There can only be exactly 3 different sum for all the operations to be performed.
 
-dp[i][j][sum1] =\> maximum number of moves which can be performed on the array from “i” to “j” such that all operations have sum as sum1.
+dp\[i]\[j]\[sum1] =\> maximum number of moves which can be performed on the array from “i” to “j” such that all operations have sum as sum1.
 
-dp[i][j][sum2] =\> max number of operations from i to j having sum as "sum2"
-dp[i][j][sum3] = max number of operations from i to j having sum as "sum3"
+dp\[i]\[j]\[sum2] =\> max number of operations from i to j having sum as "sum2"
+dp\[i]\[j]\[sum3] = max number of operations from i to j having sum as "sum3"
 
 My Solution :
 
@@ -669,30 +669,7 @@ int solve(vector<int> &arr)
    int sum2 = arr[0] + arr[n - 1];
    int sum3 = arr[n - 1] + arr[n - 2];
 
-   // calculating for length = 2;
-
-   for (int i = 0; i < n; i++)
-   {
-       int sum = arr[i] + arr[i + 1];
-       int move = 1;
-
-       if (sum == sum1)
-       {
-           dp[i][i + 1][1] = max(move, dp[i][i + 1][1]);
-       }
-
-       if (sum == sum2)
-       {
-           dp[i][i + 1][2] = max(move, dp[i][i + 1][2]);
-       }
-
-       if (sum == sum3)
-       {
-           dp[i][i + 1][3] = max(move, dp[i][i + 1][3]);
-       }
-   }
-
-   // for length = 3 onwards (2nd index)
+   // for length = 2 onwards (2nd index)
    for (int length = 2; length <= n; length++)
    {
        for (int start = 0; start < n - length + 1; start++)
@@ -765,12 +742,64 @@ int main()
 }
 ```
 
-### 13) #Google K partition m sum
+### 13) #Google K partition m sum 
 
 [Google K partition m sum](https://docs.google.com/document/d/1-6Wz38cZtW5R616MT2c9qy80R7YfOaiGu3kGtBl7zYM/edit)
 
+[tutorial link](https://drive.google.com/file/d/1KTpBi93VQa9duFBwbGOzxgJE97zpUYKL/view)
+
+
 Given an array of size ‘N’; find the number of ways to partition it such that the sum of each part is \<=M;
-but you should only make k partitions!
+
+
+Basic part: 
+
+Here, we can make any number of partitions for the given array 
+
+>Eg: Given array: `[1,2,3,4,4]` and `m = 5` 
+>Here, dp[i] -> number of partitions we can make with the first `i` elements
+>dp[0] will always be initialised to 1 for this question because there is only 1 way take the whole or no array 
+>dp[1] will be 1. 
+>dp[2] = 2 partitions with sum <= 5: {1}{2} and {1+2} 
+>dp[3] = 3 partitions with sum <= 5: {1}{2}{3}, {1+2}{3} and {1+3}{2}
+>General formula in observation: `dp[i] = dp[i-1] + (b[i] <=m ? 1 : 0)`
+>                         `dp[i] = dp[i-2] + (b[i] + b[i-1] < m ? 1 : 0)`
+>                         And so on . . . till `dp[n] = dp[0] + (sum of numbers from 1 to n if <=m then +1 else 0)`
+
+
+Code: 
+```CPP
+vector<int>dp(n+1);
+dp[0] = 1;
+dp[1] = 1;
+
+for(int i = 2; i<=n; i++) // 1 based array indexing
+{
+	int j = i; // j will go backwards to check each partition 
+	
+	int sum = arr[i];
+	int currentTotalPartitions = 0;
+	while (j>=1 && sum <= m)
+	{
+		int prev = dp[j-1];
+		if(prev > 0)
+		{
+			currentTotalPartitions += prev;
+		}
+		sum += arr[j]
+		j--;
+	}
+	dp[j] = currentTotalPartitions;
+}
+
+return dp[n]; // ans
+
+```
+
+
+
+PLOT TWIST: 
+**but you should only make k partitions!**
 
 -> dp[i] = you fix the last number “i” + dp[i-1] (the number ways to divide the the start part i-1 of size i-1)
 
@@ -796,7 +825,7 @@ int solve(vector<int> arr, int m, int k)
 {
    int n = arr.size();
 
-   // assigning negative values because for subarray of size n, we cannot to more than n partitions,
+   // assigning negative values because for subarray of size n, we cannot do more than n partitions,
    // so after the final dp calculation, these values will be highly negative and not be considered
    // by the algorithm we will write
    // dp[i][k] = number of ways to do partitions till index “i” but the numbers of partitions are exactly k
@@ -861,7 +890,7 @@ int main()
    cin >> k;
    vector<int> arr(n + 1); // 1 based indexing
 
-   for (int i = 0; i < n; i++)
+   for (int i = 1; i < n; i++)
    {
        cin >> arr[i];
    }

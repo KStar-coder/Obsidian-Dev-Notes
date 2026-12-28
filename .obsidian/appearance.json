@@ -1,6 +1,6 @@
 {
   "showRibbon": false,
-  "translucency": true,
-  "cssTheme": "Obsidianite",
-  "theme": "obsidian"
+  "translucency": false,
+  "cssTheme": "Things",
+  "theme": "moonstone"
 }

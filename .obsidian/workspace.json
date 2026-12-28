@@ -15,7 +15,10 @@
               "state": {
                 "file": "DSA/DP/Dynamic Programming Notes.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
               "title": "Dynamic Programming Notes"
@@ -33,6 +36,7 @@
       {
         "id": "2d48feb7a65126a8",
         "type": "tabs",
+        "dimension": 62.11453744493392,
         "children": [
           {
             "id": "d8c1a62c75a47e96",
@@ -84,6 +88,7 @@
       {
         "id": "d4afde1d108f59b4",
         "type": "tabs",
+        "dimension": 37.88546255506608,
         "children": [
           {
             "id": "e060245c45cd022d",
@@ -99,7 +104,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 270.62109375
+    "width": 321.55859375
   },
   "right": {
     "id": "91a87b88ec5d4f04",
@@ -178,6 +183,7 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "DSA/DP/Dynamic Programming Notes.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -223,7 +229,7 @@
       "vscode-editor:Create Code File": false
     }
   },
-  "active": "e060245c45cd022d",
+  "active": "8e54c32be1debba7",
   "lastOpenFiles": [
     "DSA/DP/Dynamic Programming Notes.md",
     "DSA/Greedy/GreedyAlgorithms.md",
